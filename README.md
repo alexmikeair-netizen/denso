@@ -1,0 +1,2 @@
+# denso
+ANALISIS
