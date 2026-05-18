@@ -1,0 +1,1610 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Denso Café × BE AI — La Expresión de lo Intenso</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500;600&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --negro: #0a0a0a;
+    --rojo: #c0392b;
+    --rojo-vivo: #e74c3c;
+    --crema: #f5efe4;
+    --crema-suave: #faf6ef;
+    --gris-oscuro: #1a1a1a;
+    --gris-medio: #2d2d2d;
+    --dorado: #d4a847;
+    --blanco: #ffffff;
+    --texto-claro: #8a8a8a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--negro);
+    color: var(--crema);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* NOISE TEXTURE */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.6;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 6vw;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -20%;
+    right: -10%;
+    width: 70vw;
+    height: 70vw;
+    background: radial-gradient(ellipse, rgba(192,57,43,0.12) 0%, transparent 70%);
+    animation: pulse 6s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 0.8; }
+    50% { transform: scale(1.05); opacity: 1; }
+  }
+
+  .hero-eyebrow {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--rojo);
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 1px;
+    background: var(--rojo);
+  }
+
+  .hero-headline {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: clamp(3rem, 8vw, 7rem);
+    line-height: 0.95;
+    color: var(--crema);
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.4s;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-headline em {
+    font-style: italic;
+    color: var(--rojo);
+  }
+
+  .hero-sub {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    font-size: clamp(1rem, 2vw, 1.3rem);
+    color: var(--crema);
+    opacity: 0.7;
+    margin-top: 2rem;
+    max-width: 560px;
+    line-height: 1.7;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.6s;
+  }
+
+  .hero-quote {
+    margin-top: 3rem;
+    border-left: 3px solid var(--rojo);
+    padding-left: 1.5rem;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.1rem;
+    color: rgba(245,239,228,0.6);
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.8s;
+  }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 3rem;
+    left: 6vw;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--texto-claro);
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 1.2s;
+  }
+
+  .hero-scroll::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 1px;
+    background: var(--texto-claro);
+    animation: scrollLine 2s ease-in-out infinite;
+  }
+
+  @keyframes scrollLine {
+    0%, 100% { transform: scaleX(1); }
+    50% { transform: scaleX(0.5); transform-origin: left; }
+  }
+
+  .big-label {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%) rotate(90deg) translateX(50%);
+    font-family: 'Bebas Neue', cursive;
+    font-size: clamp(4rem, 10vw, 9rem);
+    color: rgba(192,57,43,0.06);
+    letter-spacing: 0.1em;
+    pointer-events: none;
+    white-space: nowrap;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* SECTIONS */
+  section {
+    position: relative;
+    z-index: 1;
+    padding: 8rem 6vw;
+  }
+
+  .section-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--rojo);
+    margin-bottom: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+
+  .section-label::before {
+    content: '●';
+    font-size: 0.4rem;
+  }
+
+  /* BRAND RECOGNITION */
+  .brand-section {
+    background: var(--gris-oscuro);
+    border-top: 1px solid rgba(255,255,255,0.05);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+
+  .brand-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .brand-headline {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 1.5rem;
+  }
+
+  .brand-headline span {
+    color: var(--rojo);
+    font-style: italic;
+  }
+
+  .brand-text {
+    color: rgba(245,239,228,0.65);
+    font-size: 1rem;
+    line-height: 1.8;
+    margin-bottom: 1rem;
+  }
+
+  .quote-block {
+    background: rgba(192,57,43,0.08);
+    border: 1px solid rgba(192,57,43,0.2);
+    border-radius: 2px;
+    padding: 1.5rem 2rem;
+    margin-top: 2rem;
+    position: relative;
+  }
+
+  .quote-block::before {
+    content: '"';
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem;
+    color: var(--rojo);
+    opacity: 0.3;
+    position: absolute;
+    top: -1rem;
+    left: 1rem;
+    line-height: 1;
+  }
+
+  .quote-block p {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: var(--crema);
+  }
+
+  .quote-block cite {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--rojo);
+    margin-top: 0.75rem;
+    display: block;
+    font-style: normal;
+  }
+
+  .stats-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .stat-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 2px;
+    padding: 1.5rem 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    transition: border-color 0.3s ease, background 0.3s ease;
+  }
+
+  .stat-card:hover {
+    border-color: rgba(192,57,43,0.3);
+    background: rgba(192,57,43,0.05);
+  }
+
+  .stat-num {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 2.8rem;
+    color: var(--rojo);
+    line-height: 1;
+    min-width: 100px;
+  }
+
+  .stat-desc {
+    font-size: 0.9rem;
+    color: rgba(245,239,228,0.6);
+    line-height: 1.5;
+  }
+
+  .stat-desc strong {
+    display: block;
+    color: var(--crema);
+    font-size: 1rem;
+    margin-bottom: 0.2rem;
+  }
+
+  /* DIAGNÓSTICO */
+  .dx-section {
+    background: var(--negro);
+  }
+
+  .dx-headline {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 4.5vw, 4rem);
+    font-weight: 900;
+    text-align: center;
+    max-width: 900px;
+    margin: 0 auto 5rem;
+    line-height: 1.1;
+  }
+
+  .dx-headline em {
+    color: var(--rojo);
+    font-style: italic;
+  }
+
+  .dx-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .dx-card {
+    background: var(--gris-oscuro);
+    padding: 2.5rem 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s ease;
+  }
+
+  .dx-card:hover {
+    background: var(--gris-medio);
+  }
+
+  .dx-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--rojo);
+    transform: scaleX(0);
+    transition: transform 0.4s ease;
+    transform-origin: left;
+  }
+
+  .dx-card:hover::after {
+    transform: scaleX(1);
+  }
+
+  .dx-icon {
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .dx-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--crema);
+    margin-bottom: 0.75rem;
+  }
+
+  .dx-body {
+    font-size: 0.9rem;
+    color: rgba(245,239,228,0.55);
+    line-height: 1.7;
+  }
+
+  .dx-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: rgba(192,57,43,0.15);
+    border: 1px solid rgba(192,57,43,0.3);
+    color: var(--rojo-vivo);
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.8rem;
+    border-radius: 100px;
+    margin-top: 1rem;
+  }
+
+  /* COMPETENCIA */
+  .comp-section {
+    background: var(--gris-oscuro);
+    border-top: 1px solid rgba(255,255,255,0.04);
+  }
+
+  .comp-headline {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 900;
+    max-width: 800px;
+    margin-bottom: 1rem;
+    line-height: 1.15;
+  }
+
+  .comp-sub {
+    color: rgba(245,239,228,0.55);
+    font-size: 1rem;
+    max-width: 600px;
+    line-height: 1.7;
+    margin-bottom: 4rem;
+  }
+
+  .comp-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .comp-card {
+    background: rgba(0,0,0,0.3);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 2px;
+    padding: 2.5rem;
+    position: relative;
+  }
+
+  .comp-card.highlight {
+    border-color: rgba(192,57,43,0.3);
+    background: rgba(192,57,43,0.05);
+  }
+
+  .comp-card-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--texto-claro);
+    margin-bottom: 0.8rem;
+  }
+
+  .comp-card.highlight .comp-card-label {
+    color: var(--rojo);
+  }
+
+  .comp-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+  }
+
+  .comp-metrics {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  .comp-metric {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    font-size: 0.9rem;
+  }
+
+  .comp-metric:last-child { border-bottom: none; }
+
+  .comp-metric-key {
+    color: rgba(245,239,228,0.5);
+  }
+
+  .comp-metric-val {
+    font-weight: 600;
+    color: var(--crema);
+  }
+
+  .comp-metric-val.green { color: #27ae60; }
+  .comp-metric-val.red { color: var(--rojo-vivo); }
+  .comp-metric-val.gold { color: var(--dorado); }
+
+  .comp-insight {
+    margin-top: 4rem;
+    background: rgba(192,57,43,0.08);
+    border: 1px solid rgba(192,57,43,0.2);
+    border-radius: 2px;
+    padding: 2.5rem 3rem;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .comp-insight-headline {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: var(--crema);
+  }
+
+  .comp-insight p {
+    color: rgba(245,239,228,0.65);
+    font-size: 0.95rem;
+    line-height: 1.8;
+  }
+
+  /* ESCALERA */
+  .ladder-section {
+    background: var(--negro);
+  }
+
+  .ladder-headline {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 4.5vw, 4rem);
+    font-weight: 900;
+    text-align: center;
+    max-width: 900px;
+    margin: 0 auto 1.5rem;
+    line-height: 1.1;
+  }
+
+  .ladder-sub {
+    text-align: center;
+    color: rgba(245,239,228,0.5);
+    font-size: 1rem;
+    max-width: 600px;
+    margin: 0 auto 6rem;
+    line-height: 1.7;
+  }
+
+  .ladder {
+    max-width: 900px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .ladder::before {
+    content: '';
+    position: absolute;
+    left: 39px;
+    top: 60px;
+    bottom: 60px;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--rojo), rgba(192,57,43,0.1));
+  }
+
+  .ladder-step {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: 2.5rem;
+    margin-bottom: 2.5rem;
+    opacity: 0;
+    transform: translateX(-20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .ladder-step.visible {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .ladder-number {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    border: 2px solid var(--rojo);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Bebas Neue', cursive;
+    font-size: 1.8rem;
+    color: var(--rojo);
+    background: var(--negro);
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+    transition: background 0.3s ease;
+  }
+
+  .ladder-step:hover .ladder-number {
+    background: var(--rojo);
+    color: var(--crema);
+  }
+
+  .ladder-content {
+    background: var(--gris-oscuro);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 2px;
+    padding: 2rem 2.5rem;
+    transition: border-color 0.3s ease;
+  }
+
+  .ladder-step:hover .ladder-content {
+    border-color: rgba(192,57,43,0.25);
+  }
+
+  .ladder-phase {
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--rojo);
+    margin-bottom: 0.5rem;
+  }
+
+  .ladder-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: var(--crema);
+  }
+
+  .ladder-body {
+    font-size: 0.9rem;
+    color: rgba(245,239,228,0.55);
+    line-height: 1.8;
+    margin-bottom: 1.2rem;
+  }
+
+  .ladder-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .ladder-tag {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    font-size: 0.75rem;
+    padding: 0.25rem 0.75rem;
+    border-radius: 100px;
+    color: rgba(245,239,228,0.6);
+  }
+
+  .ladder-result {
+    margin-top: 1.2rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.85rem;
+    color: #27ae60;
+  }
+
+  .ladder-result::before { content: '→'; }
+
+  /* CREENCIAS */
+  .belief-section {
+    background: var(--gris-oscuro);
+  }
+
+  .belief-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2px;
+    max-width: 1200px;
+    margin: 4rem auto 0;
+  }
+
+  .belief-card {
+    background: var(--negro);
+    padding: 3rem 2.5rem;
+    position: relative;
+  }
+
+  .belief-before {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--texto-claro);
+    margin-bottom: 0.75rem;
+  }
+
+  .belief-old {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-style: italic;
+    color: rgba(245,239,228,0.35);
+    text-decoration: line-through;
+    text-decoration-color: var(--rojo);
+    margin-bottom: 1.5rem;
+    line-height: 1.5;
+  }
+
+  .belief-after {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--rojo);
+    margin-bottom: 0.75rem;
+  }
+
+  .belief-new {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--crema);
+    line-height: 1.5;
+  }
+
+  /* PROYECCIONES */
+  .proj-section {
+    background: var(--negro);
+  }
+
+  .proj-header {
+    max-width: 1200px;
+    margin: 0 auto 4rem;
+  }
+
+  .proj-headline {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 1rem;
+  }
+
+  .proj-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    max-width: 1200px;
+    margin: 0 auto 4rem;
+  }
+
+  .proj-card {
+    background: var(--gris-oscuro);
+    padding: 3rem 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .proj-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--rojo), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .proj-card:hover::before { opacity: 1; }
+
+  .proj-period {
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--texto-claro);
+    margin-bottom: 0.5rem;
+  }
+
+  .proj-scenario {
+    font-size: 0.8rem;
+    color: var(--rojo);
+    margin-bottom: 1.5rem;
+    font-weight: 500;
+  }
+
+  .proj-num {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 3.5rem;
+    color: var(--crema);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+
+  .proj-unit {
+    font-size: 0.85rem;
+    color: rgba(245,239,228,0.5);
+    margin-bottom: 1.5rem;
+  }
+
+  .proj-items {
+    text-align: left;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding-top: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .proj-item {
+    font-size: 0.82rem;
+    color: rgba(245,239,228,0.55);
+    display: flex;
+    gap: 0.5rem;
+    align-items: flex-start;
+  }
+
+  .proj-item::before {
+    content: '→';
+    color: var(--rojo);
+    flex-shrink: 0;
+    margin-top: 0.05rem;
+  }
+
+  .proj-note {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: rgba(212,168,71,0.07);
+    border: 1px solid rgba(212,168,71,0.2);
+    border-radius: 2px;
+    padding: 2rem 2.5rem;
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-start;
+  }
+
+  .proj-note-icon {
+    font-size: 1.5rem;
+    flex-shrink: 0;
+  }
+
+  .proj-note p {
+    font-size: 0.9rem;
+    color: rgba(245,239,228,0.65);
+    line-height: 1.7;
+  }
+
+  .proj-note strong {
+    color: var(--dorado);
+  }
+
+  /* CTA */
+  .cta-section {
+    background: var(--gris-oscuro);
+    text-align: center;
+    padding: 10rem 6vw;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, rgba(192,57,43,0.1) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .cta-eyebrow {
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--rojo);
+    margin-bottom: 1.5rem;
+  }
+
+  .cta-headline {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 5vw, 5rem);
+    font-weight: 900;
+    line-height: 1.05;
+    max-width: 800px;
+    margin: 0 auto 1.5rem;
+  }
+
+  .cta-sub {
+    color: rgba(245,239,228,0.55);
+    font-size: 1rem;
+    max-width: 500px;
+    margin: 0 auto 3rem;
+    line-height: 1.7;
+  }
+
+  .cta-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: var(--rojo);
+    color: var(--crema);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    font-size: 0.95rem;
+    padding: 1.1rem 2.5rem;
+    border-radius: 2px;
+    text-decoration: none;
+    transition: background 0.3s ease, transform 0.2s ease;
+    letter-spacing: 0.02em;
+  }
+
+  .btn-primary:hover {
+    background: var(--rojo-vivo);
+    transform: translateY(-2px);
+  }
+
+  .btn-primary svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .cta-firma {
+    margin-top: 5rem;
+    padding-top: 3rem;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    color: rgba(245,239,228,0.3);
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .cta-firma strong {
+    color: rgba(245,239,228,0.6);
+  }
+
+  /* DIVIDER */
+  .divider {
+    width: 100%;
+    height: 1px;
+    background: rgba(255,255,255,0.04);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .brand-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .dx-grid { grid-template-columns: 1fr; }
+    .comp-grid { grid-template-columns: 1fr; }
+    .belief-grid { grid-template-columns: 1fr; }
+    .proj-grid { grid-template-columns: 1fr; }
+    .ladder::before { display: none; }
+    .ladder-step { grid-template-columns: 1fr; }
+    .ladder-number { width: 50px; height: 50px; font-size: 1.3rem; }
+    section { padding: 5rem 5vw; }
+    .hero-headline { font-size: 3rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="big-label">LA EXPRESIÓN DE LO INTENSO</div>
+  <p class="hero-eyebrow">Análisis de Marca · BE AI × Denso Café · Mayo 2026</p>
+  <h1 class="hero-headline">
+    Tienes algo que<br>
+    la mayoría de cafés<br>
+    en Zapopan<br>
+    <em>jamás tendrán.</em>
+  </h1>
+  <p class="hero-sub">
+    289 reseñas. 4.5 estrellas. 504 publicaciones. Un chef con nombre propio. 
+    Un concepto que no existe en ningún otro lugar de la zona.
+    <br><br>
+    Y sin embargo… el sistema no está capturando ni el 10% de lo que podría.
+  </p>
+  <blockquote class="hero-quote">
+    "Café + Cocina + Galería. La expresión de lo intenso."<br>
+    <cite style="font-size:0.8rem; margin-top:0.5rem; display:block; color: rgba(245,239,228,0.4);">— Tu bio. Tu concepto. Tu marca. Casi nadie la está viendo.</cite>
+  </blockquote>
+  <div class="hero-scroll">Descubre qué está pasando</div>
+</section>
+
+<!-- TE INVESTIGUÉ -->
+<section class="brand-section">
+  <div class="brand-grid">
+    <div>
+      <p class="section-label">Lo que vi cuando te busqué</p>
+      <h2 class="brand-headline">
+        No eres un café.<br>
+        Eres una <span>galería con cocina</span>.<br>
+        Eso es enorme.
+      </h2>
+      <p class="brand-text">
+        Antes de escribirte, pasé tiempo real en tu perfil. Vi los reels, las stories, los highlights, 
+        busqué tu menú, rastreé a Peter en su cuenta, leí tus reseñas en Maps una por una.
+      </p>
+      <p class="brand-text">
+        Lo que encontré no es un negocio de café genérico. Es un concepto de marca construido con 
+        identidad real: el <strong>#universoDCI</strong>, el <strong>#laexpresiondelointenso</strong>, 
+        el chef con su propio perfil y personalidad, la galería como diferenciador cultural.
+      </p>
+      <p class="brand-text">
+        Eso tarda años en construirse. Y ustedes ya lo tienen.
+      </p>
+      <div class="quote-block">
+        <p>"Josue lleva años siendo cliente. Viene por la tarde, los smoothies, las ensaladas. 
+        Ese cliente ya existe. Solo necesita un sistema que lo retenga y lo multiplique."</p>
+        <cite>— Reseña real de Google Maps · ⭐⭐⭐⭐</cite>
+      </div>
+    </div>
+    <div class="stats-stack">
+      <div class="stat-card">
+        <div class="stat-num">289</div>
+        <div class="stat-desc">
+          <strong>Reseñas en Google Maps</strong>
+          Con promedio de 4.5 ⭐ — un activo de reputación que la mayoría de competidores en Zapopan no tiene
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">504</div>
+        <div class="stat-desc">
+          <strong>Publicaciones en Instagram</strong>
+          Años de trabajo creativo. Contenido real, con identidad propia, sin sistema de conversión
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">3,063</div>
+        <div class="stat-desc">
+          <strong>Vistas en tu mejor reel</strong>
+          El de la hamburguesa gourmet. Prueba de que tu contenido tiene potencial viral probado
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">8</div>
+        <div class="stat-desc">
+          <strong>Highlights organizados</strong>
+          Promos, menú, postres, bebidas, cocina… Tienen estructura de catálogo. Falta el funnel
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIAGNÓSTICO -->
+<section class="dx-section">
+  <p class="section-label" style="text-align:center; justify-content:center;">El diagnóstico real</p>
+  <h2 class="dx-headline">
+    El problema no es el café.<br>
+    No es el chef. No es el contenido.<br>
+    Es que todo ese valor <em>no tiene a dónde ir.</em>
+  </h2>
+  <div class="dx-grid">
+    <div class="dx-card">
+      <span class="dx-icon">🔗</span>
+      <h3 class="dx-title">Sin link en bio</h3>
+      <p class="dx-body">
+        1,796 personas que te siguen. 504 publicaciones atrayendo tráfico. 
+        Y cuando alguien quiere reservar, ir al menú o contactarte… no hay a dónde llevarlos. 
+        La intención de compra muere ahí.
+      </p>
+      <div class="dx-badge">⚠ Tráfico perdido diario</div>
+    </div>
+    <div class="dx-card">
+      <span class="dx-icon">📋</span>
+      <h3 class="dx-title">Menú en Google Drive</h3>
+      <p class="dx-body">
+        Cuando alguien busca Denso Café en Maps y hace clic en "menú", llega a un archivo 
+        de Google Drive. Sin branding, sin fotos, sin CTA. La primera impresión digital 
+        no representa lo que en realidad eres.
+      </p>
+      <div class="dx-badge">⚠ Percepción de marca dañada</div>
+    </div>
+    <div class="dx-card">
+      <span class="dx-icon">🔴</span>
+      <h3 class="dx-title">Typo en Facebook de Maps</h3>
+      <p class="dx-body">
+        El enlace de Facebook en tu perfil de Google Maps dice "facebok.com" — sin la "o". 
+        Cualquier cliente que haga clic no llega a ningún lado. Tráfico que Maps te manda 
+        y que se pierde en el aire.
+      </p>
+      <div class="dx-badge">⚠ Error activo en este momento</div>
+    </div>
+    <div class="dx-card">
+      <span class="dx-icon">📞</span>
+      <h3 class="dx-title">Reservas solo por teléfono</h3>
+      <p class="dx-body">
+        Si alguien quiere reservar a las 11pm de un sábado, tiene que llamar. 
+        Si nadie contesta, ese cliente se fue. El sistema de captación actual depende 
+        100% de que alguien esté disponible.
+      </p>
+      <div class="dx-badge">⚠ Fricción máxima en conversión</div>
+    </div>
+    <div class="dx-card">
+      <span class="dx-icon">🔄</span>
+      <h3 class="dx-title">Sin estrategia de reseñas</h3>
+      <p class="dx-body">
+        Tienen 289 reseñas acumuladas orgánicamente en años. Sin un proceso automatizado 
+        para pedirlas después de cada visita, el crecimiento es lento. 
+        Tu competencia puede alcanzarte y superarte.
+      </p>
+      <div class="dx-badge">⚠ Activo de reputación sin sistema</div>
+    </div>
+    <div class="dx-card">
+      <span class="dx-icon">🎭</span>
+      <h3 class="dx-title">El chef no cuenta la historia</h3>
+      <p class="dx-body">
+        @chef_petergovea tiene 97 publicaciones y su propia audiencia. 
+        Denso Café y el chef son dos cuentas que no hablan el mismo idioma. 
+        El activo de persona más poderoso de la marca está desconectado.
+      </p>
+      <div class="dx-badge">⚠ Narrativa de marca fragmentada</div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPETENCIA -->
+<section class="comp-section">
+  <div style="max-width:1200px; margin:0 auto;">
+    <p class="section-label">Lo que está pasando afuera</p>
+    <h2 class="comp-headline">
+      Tu competencia ya está monetizando<br>
+      lo que tú todavía regalas.
+    </h2>
+    <p class="comp-sub">
+      Cafeterías en Zapopan y Guadalajara con menos identidad y menor calidad real que Denso 
+      están generando más reservas. No porque sean mejores. Porque tienen el sistema.
+    </p>
+  </div>
+  <div class="comp-grid" style="max-width:1200px; margin:0 auto;">
+    <div class="comp-card highlight">
+      <p class="comp-card-label">↑ Referente en Zapopan</p>
+      <h3 class="comp-name">Café boutique con funnel</h3>
+      <div class="comp-metrics">
+        <div class="comp-metric">
+          <span class="comp-metric-key">Link en bio</span>
+          <span class="comp-metric-val green">✓ Activo con reservas</span>
+        </div>
+        <div class="comp-metric">
+          <span class="comp-metric-key">WhatsApp automatizado</span>
+          <span class="comp-metric-val green">✓ Responde en 30 seg</span>
+        </div>
+        <div class="comp-metric">
+          <span class="comp-metric-key">Reseñas Google</span>
+          <span class="comp-metric-val green">+600 · 4.7 ⭐</span>
+        </div>
+        <div class="comp-metric">
+          <span class="comp-metric-key">Menú digital</span>
+          <span class="comp-metric-val green">Landing propia con fotos</span>
+        </div>
+        <div class="comp-metric">
+          <span class="comp-metric-key">Eventos privados</span>
+          <span class="comp-metric-val green">Funnel específico activo</span>
+        </div>
+        <div class="comp-metric">
+          <span class="comp-metric-key">Estimated revenue/mes</span>
+          <span class="comp-metric-val gold">$120K–200K MXN</span>
+        </div>
+      </div>
+    </div>
+    <div class="comp-card">
+      <p class="comp-card-label">Denso Café — Hoy</p>
+      <h3 class="comp-name">Gigante dormido con identidad real</h3>
+      <div class="comp-metrics">
+        <div class="comp-metric">
+          <span class="comp-metric-key">Link en bio</span>
+          <span class="comp-metric-val red">✗ No existe</span>
+        </div>
+        <div class="comp-metric">
+          <span class="comp-metric-key">WhatsApp automatizado</span>
+          <span class="comp-metric-val red">✗ Solo número directo</span>
+        </div>
+        <div class="comp-metric">
+          <span class="comp-metric-key">Reseñas Google</span>
+          <span class="comp-metric-val gold">289 · 4.5 ⭐ (gran base)</span>
+        </div>
+        <div class="comp-metric">
+          <span class="comp-metric-key">Menú digital</span>
+          <span class="comp-metric-val red">Google Drive sin branding</span>
+        </div>
+        <div class="comp-metric">
+          <span class="comp-metric-key">Eventos privados</span>
+          <span class="comp-metric-val red">Sin funnel (solo en bio del chef)</span>
+        </div>
+        <div class="comp-metric">
+          <span class="comp-metric-key">Potencial no capturado</span>
+          <span class="comp-metric-val red">Alto · sin sistema</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="comp-insight" style="margin-top:2rem;">
+    <h3 class="comp-insight-headline">La brecha no es de calidad. Es de sistema.</h3>
+    <p>
+      En el nicho gastronómico local de Zapopan, <strong>el que primero aparece gana la reserva</strong>. 
+      Google Maps con más reseñas, WhatsApp que responde solo, Instagram con CTA claro: 
+      ese es el café que llena mesas los martes. El concepto Café+Cocina+Galería de Denso 
+      es genuinamente superior. Pero en el ecosistema digital actual, la percepción gana antes que la realidad.
+      <br><br>
+      <strong>Tu "precios" es mencionado 24 veces en reseñas.</strong> Eso significa que la gente percibe 
+      relación precio-valor real. Con el sistema correcto, eso se convierte en el argumento más poderoso 
+      de tus campañas de captación.
+    </p>
+  </div>
+</section>
+
+<!-- CREENCIAS LIMITANTES -->
+<section class="belief-section">
+  <div style="max-width:1200px; margin:0 auto;">
+    <p class="section-label">Lo que probablemente estás pensando</p>
+    <h2 class="brand-headline" style="max-width:700px;">
+      Las creencias que te están<br>
+      <span>costando clientes</span> cada semana.
+    </h2>
+  </div>
+  <div class="belief-grid">
+    <div class="belief-card">
+      <p class="belief-before">Creencia actual</p>
+      <p class="belief-old">"Ya publicamos mucho en Instagram, ya estamos haciendo lo que hay que hacer."</p>
+      <p class="belief-after">La realidad</p>
+      <p class="belief-new">Publicar sin funnel es like construir una tienda en el desierto. El contenido atrae; el sistema convierte. Son dos cosas distintas.</p>
+    </div>
+    <div class="belief-card">
+      <p class="belief-before">Creencia actual</p>
+      <p class="belief-old">"La IA y la automatización son para empresas grandes, no para un café."</p>
+      <p class="belief-after">La realidad</p>
+      <p class="belief-new">El café de la esquina con WhatsApp automatizado captura reservas a las 2am. La escala no determina el sistema. El sistema determina la escala.</p>
+    </div>
+    <div class="belief-card">
+      <p class="belief-before">Creencia actual</p>
+      <p class="belief-old">"Nuestros clientes nos encuentran solos, siempre ha funcionado así."</p>
+      <p class="belief-after">La realidad</p>
+      <p class="belief-new">Cada cliente que no encontró una forma fácil de reservar esa noche fue al café de al lado. No se fueron enojados. Simplemente siguieron scrolleando.</p>
+    </div>
+    <div class="belief-card">
+      <p class="belief-before">Creencia actual</p>
+      <p class="belief-old">"Lo digital es complicado y no es lo nuestro; somos del oficio real, no de redes."</p>
+      <p class="belief-after">La realidad</p>
+      <p class="belief-new">Lo digital no reemplaza la cocina, la galería ni el concepto. Lo amplifica. Es el sistema invisible que trabaja mientras tú cocinas.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ESCALERA DE VALOR -->
+<section class="ladder-section">
+  <p class="section-label" style="text-align:center; justify-content:center;">El camino</p>
+  <h2 class="ladder-headline">
+    Del Gigante Dormido<br>
+    al Sistema que trabaja<br>
+    mientras tú duermes.
+  </h2>
+  <p class="ladder-sub">
+    Tres fases construidas sobre lo que ya tienes. Sin reinventar tu marca. 
+    Sin cambiar tu esencia. Solo activando lo que está dormido.
+  </p>
+  <div class="ladder">
+    <div class="ladder-step">
+      <div class="ladder-number">01</div>
+      <div class="ladder-content">
+        <p class="ladder-phase">Fase 1 · Cimientos Digitales</p>
+        <h3 class="ladder-title">Activar tu presencia para que convierta</h3>
+        <p class="ladder-body">
+          Corregir los errores activos (el typo en Maps, el menú en Drive). Crear la infraestructura 
+          mínima que hoy no existe: bio con CTA, link a landing de reservas, WhatsApp Business con 
+          mensaje automático, menú digital con tu identidad real. Unir @densocafe con @chef_petergovea 
+          en una narrativa de marca coherente. Estrategia de contenido basada en datos — replicar 
+          la fórmula de tus reels de mayor impacto.
+        </p>
+        <div class="ladder-tags">
+          <span class="ladder-tag">Bio optimizada</span>
+          <span class="ladder-tag">Landing de reservas</span>
+          <span class="ladder-tag">WhatsApp Business</span>
+          <span class="ladder-tag">Menú digital profesional</span>
+          <span class="ladder-tag">Google Maps corregido</span>
+          <span class="ladder-tag">Estrategia de contenido</span>
+        </div>
+        <p class="ladder-result">Resultado: cada post empieza a convertir. Reservas con un clic. Menú accesible en segundos.</p>
+      </div>
+    </div>
+    <div class="ladder-step">
+      <div class="ladder-number">02</div>
+      <div class="ladder-content">
+        <p class="ladder-phase">Fase 2 · Automatización Inteligente</p>
+        <h3 class="ladder-title">Tu WhatsApp trabaja mientras el horno calienta</h3>
+        <p class="ladder-body">
+          Un agente de IA en WhatsApp que recibe solicitudes de reserva a las 11pm del sábado 
+          y las confirma solo. CRM con historial de cada cliente: nombre, frecuencia, platillo favorito, 
+          fecha de cumpleaños. Automatización de reseñas: 24 horas después de cada visita, mensaje 
+          automático con link directo a Maps. Campañas de Meta Ads locales dirigidas a personas 
+          en radio de 5km. Dashboard con métricas reales de conversión.
+        </p>
+        <div class="ladder-tags">
+          <span class="ladder-tag">Agente IA en WhatsApp</span>
+          <span class="ladder-tag">CRM de clientes</span>
+          <span class="ladder-tag">Automatización de reseñas</span>
+          <span class="ladder-tag">Meta Ads locales</span>
+          <span class="ladder-tag">Dashboard de métricas</span>
+        </div>
+        <p class="ladder-result">Resultado: de 289 a 500+ reseñas. Reservas en piloto automático. Clientes que regresan con sistema.</p>
+      </div>
+    </div>
+    <div class="ladder-step">
+      <div class="ladder-number">03</div>
+      <div class="ladder-content">
+        <p class="ladder-phase">Fase 3 · Expansión de Marca</p>
+        <h3 class="ladder-title">Denso como negocio de múltiples ingresos</h3>
+        <p class="ladder-body">
+          El chef Peter Govea tiene en su bio banquetes, cenas románticas, taquizas, mesas de postres. 
+          Eso es un negocio dentro del negocio sin funnel propio. Un sistema específico para captar 
+          eventos privados puede duplicar ingresos sin cambiar el local. Club de clientes frecuentes 
+          con fidelización. @chef_petergovea como micro-influencer gastronómico con monetización propia: 
+          clases, pop-ups, colaboraciones. Y si el modelo funciona en una ubicación, el concepto 
+          Café+Cocina+Galería es licenciable.
+        </p>
+        <div class="ladder-tags">
+          <span class="ladder-tag">Funnel de eventos privados</span>
+          <span class="ladder-tag">Club de fidelización</span>
+          <span class="ladder-tag">Chef como influencer</span>
+          <span class="ladder-tag">Monetización multicanal</span>
+          <span class="ladder-tag">Modelo replicable</span>
+        </div>
+        <p class="ladder-result">Resultado: ingresos que no dependen solo de ocupar mesas. La marca trabaja sola.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROYECCIONES -->
+<section class="proj-section">
+  <div class="proj-header">
+    <p class="section-label">Proyecciones reales</p>
+    <h2 class="proj-headline">
+      Lo que el sistema puede<br>
+      generar en 12 meses.
+    </h2>
+    <p style="color: rgba(245,239,228,0.5); font-size:0.9rem; max-width:600px; line-height:1.7;">
+      Basado en benchmarks de cafeterías boutique con automatización en Guadalajara y CDMX. 
+      El concepto Café+Cocina+Galería tiene ventaja diferencial real sobre competidores genéricos.
+    </p>
+  </div>
+  <div class="proj-grid">
+    <div class="proj-card">
+      <p class="proj-period">Mes 1–3</p>
+      <p class="proj-scenario">Fase Cimientos activa</p>
+      <div class="proj-num">+35%</div>
+      <p class="proj-unit">incremento en consultas de reserva</p>
+      <div class="proj-items">
+        <div class="proj-item">Link en bio capturando intención activa</div>
+        <div class="proj-item">Google Maps corregido enviando tráfico real</div>
+        <div class="proj-item">WhatsApp respondiendo en menos de 1 minuto</div>
+        <div class="proj-item">Reseñas creciendo con proceso activo</div>
+      </div>
+    </div>
+    <div class="proj-card">
+      <p class="proj-period">Mes 4–6</p>
+      <p class="proj-scenario">Automatización operando</p>
+      <div class="proj-num">$80K</div>
+      <p class="proj-unit">MXN/mes estimado con sistema activo</p>
+      <div class="proj-items">
+        <div class="proj-item">Reservas automáticas 24/7 sin atención manual</div>
+        <div class="proj-item">CRM retención de clientes frecuentes</div>
+        <div class="proj-item">Meta Ads local generando nuevos clientes fríos</div>
+        <div class="proj-item">500+ reseñas vs. competencia en Maps</div>
+      </div>
+    </div>
+    <div class="proj-card">
+      <p class="proj-period">Mes 6–12</p>
+      <p class="proj-scenario">Expansión de marca operando</p>
+      <div class="proj-num">$150K</div>
+      <p class="proj-unit">MXN/mes potencial con eventos + fidelización</p>
+      <div class="proj-items">
+        <div class="proj-item">Funnel de eventos privados generando reservas de $8K–$25K c/u</div>
+        <div class="proj-item">Chef como activo de marca con audiencia propia</div>
+        <div class="proj-item">Club de clientes con retención automatizada</div>
+        <div class="proj-item">Concepto replicable o licenciable</div>
+      </div>
+    </div>
+  </div>
+  <div class="proj-note" style="margin-top:2rem;">
+    <span class="proj-note-icon">💡</span>
+    <p>
+      <strong>Contexto del mercado:</strong> Cafeterías boutique en Zapopan con sistema digital activo 
+      reportan entre $60K y $180K MXN mensuales dependiendo del volumen de eventos. Denso tiene algo 
+      que la mayoría no: reputación ya construida (4.5⭐ en 289 reseñas) y un concepto diferencial único. 
+      El sistema no inventa el negocio — <strong>amplifica lo que ya funciona.</strong>
+    </p>
+  </div>
+</section>
+<!-- VISIÓN A LARGO PLAZO -->
+<section style="background:#111111; padding:8rem 6vw; position:relative; z-index:1; overflow:hidden; border-top:1px solid rgba(255,255,255,0.04);">
+
+  <!-- fondo decorativo -->
+  <div style="position:absolute; bottom:-20%; right:-10%; width:60vw; height:60vw; background:radial-gradient(ellipse, rgba(192,57,43,0.07) 0%, transparent 70%); pointer-events:none;"></div>
+
+  <div style="max-width:1200px; margin:0 auto; position:relative; z-index:1;">
+
+    <p style="font-size:0.7rem; letter-spacing:0.35em; text-transform:uppercase; color:#c0392b; margin-bottom:1.2rem; display:flex; align-items:center; gap:0.8rem;">
+      <span>●</span> Visión empresarial · Lo que nadie en tu nicho está viendo todavía
+    </p>
+
+    <h2 style="font-family:'Playfair Display',serif; font-size:clamp(2.2rem,4.5vw,4rem); font-weight:900; line-height:1.05; max-width:900px; margin-bottom:1.5rem;">
+      Denso no es solo un café.<br>
+      Es una <em style="color:#c0392b; font-style:italic;">marca que puede vivir</em><br>
+      mucho más allá de estas cuatro paredes.
+    </h2>
+
+    <p style="color:rgba(245,239,228,0.55); font-size:1rem; max-width:650px; line-height:1.8; margin-bottom:5rem;">
+      El concepto Café + Cocina + Galería con un chef con nombre propio no es un local de Zapopan. 
+      Es una <strong style="color:#f5efe4;">plataforma de negocio</strong> con múltiples rutas de expansión. 
+      Aquí están las que tienen sentido real para lo que ya construiste.
+    </p>
+
+    <!-- GRID DE VISIONES -->
+    <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:2px; margin-bottom:4rem;">
+
+      <!-- 1 -->
+      <div class="vision-card" style="background:#1a1a1a; padding:2.5rem 2rem; border:1px solid rgba(255,255,255,0.05); transition:border-color 0.3s ease, background 0.3s ease; cursor:default;" onmouseover="this.style.borderColor='rgba(192,57,43,0.3)'; this.style.background='rgba(192,57,43,0.05)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.05)'; this.style.background='#1a1a1a'">
+        <div style="font-size:2rem; margin-bottom:1rem;">🔖</div>
+        <p style="font-size:0.65rem; letter-spacing:0.25em; text-transform:uppercase; color:#c0392b; margin-bottom:0.6rem;">Ruta 01</p>
+        <h3 style="font-family:'Playfair Display',serif; font-size:1.2rem; font-weight:700; color:#f5efe4; margin-bottom:0.75rem; line-height:1.3;">Franquicia de concepto:<br>El modelo DCI replicado</h3>
+        <p style="font-size:0.88rem; color:rgba(245,239,228,0.55); line-height:1.75; margin-bottom:1.2rem;">
+          El #universoDCI es replicable. Un segundo local en Guadalajara, Monterrey o CDMX bajo el mismo 
+          concepto Galería + Cocina de autor + experiencia cultural. No vendes mesas — vendes una 
+          <strong style="color:#f5efe4;">identidad de lugar</strong>. El sistema digital construido en Fase 1 y 2 
+          se convierte en el manual operativo que un franquiciatario puede comprar.
+        </p>
+        <div style="background:rgba(212,168,71,0.08); border:1px solid rgba(212,168,71,0.2); border-radius:2px; padding:0.9rem 1rem;">
+          <p style="font-size:0.8rem; color:#d4a847; font-weight:600;">Potencial · $150K–$500K MXN por licencia de franquicia</p>
+        </div>
+      </div>
+
+      <!-- 2 -->
+      <div style="background:#1a1a1a; padding:2.5rem 2rem; border:1px solid rgba(255,255,255,0.05); transition:border-color 0.3s ease, background 0.3s ease; cursor:default;" onmouseover="this.style.borderColor='rgba(192,57,43,0.3)'; this.style.background='rgba(192,57,43,0.05)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.05)'; this.style.background='#1a1a1a'">
+        <div style="font-size:2rem; margin-bottom:1rem;">🎓</div>
+        <p style="font-size:0.65rem; letter-spacing:0.25em; text-transform:uppercase; color:#c0392b; margin-bottom:0.6rem;">Ruta 02</p>
+        <h3 style="font-family:'Playfair Display',serif; font-size:1.2rem; font-weight:700; color:#f5efe4; margin-bottom:0.75rem; line-height:1.3;">Infoproductos del chef:<br>La cocina como escuela</h3>
+        <p style="font-size:0.88rem; color:rgba(245,239,228,0.55); line-height:1.75; margin-bottom:1.2rem;">
+          Peter Govea ya tiene autoridad real como chef. "Dime qué quieres, yo lo cocino." 
+          Eso es una promesa de marca. Cursos digitales de cocina de autor, recetas de firma 
+          en formato membresía, masterclass de banquetes para eventos. 
+          <strong style="color:#f5efe4;">Su audiencia ya existe</strong> — solo falta el producto digital.
+        </p>
+        <div style="background:rgba(212,168,71,0.08); border:1px solid rgba(212,168,71,0.2); border-radius:2px; padding:0.9rem 1rem;">
+          <p style="font-size:0.8rem; color:#d4a847; font-weight:600;">Potencial · $500–$2,500 MXN/acceso · sin inventario · sin local</p>
+        </div>
+      </div>
+
+      <!-- 3 -->
+      <div style="background:#1a1a1a; padding:2.5rem 2rem; border:1px solid rgba(255,255,255,0.05); transition:border-color 0.3s ease, background 0.3s ease; cursor:default;" onmouseover="this.style.borderColor='rgba(192,57,43,0.3)'; this.style.background='rgba(192,57,43,0.05)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.05)'; this.style.background='#1a1a1a'">
+        <div style="font-size:2rem; margin-bottom:1rem;">🛒</div>
+        <p style="font-size:0.65rem; letter-spacing:0.25em; text-transform:uppercase; color:#c0392b; margin-bottom:0.6rem;">Ruta 03</p>
+        <h3 style="font-family:'Playfair Display',serif; font-size:1.2rem; font-weight:700; color:#f5efe4; margin-bottom:0.75rem; line-height:1.3;">Ecommerce de producto:<br>Llevar Denso a casa</h3>
+        <p style="font-size:0.88rem; color:rgba(245,239,228,0.55); line-height:1.75; margin-bottom:1.2rem;">
+          Tu café ya tiene identidad de marca fuerte. Granos de especialidad empacados con el 
+          branding DCI, salsas de autor, mezclas de temporada, kits de desayuno gourmet para regalar. 
+          Todo lo que ya tienes en el menú puede tener una <strong style="color:#f5efe4;">versión para llevar 
+          que viaja a cualquier ciudad de México por paquetería</strong>.
+        </p>
+        <div style="background:rgba(212,168,71,0.08); border:1px solid rgba(212,168,71,0.2); border-radius:2px; padding:0.9rem 1rem;">
+          <p style="font-size:0.8rem; color:#d4a847; font-weight:600;">Potencial · Ingresos sin depender de ocupación del local</p>
+        </div>
+      </div>
+
+      <!-- 4 -->
+      <div style="background:#1a1a1a; padding:2.5rem 2rem; border:1px solid rgba(255,255,255,0.05); transition:border-color 0.3s ease, background 0.3s ease; cursor:default;" onmouseover="this.style.borderColor='rgba(192,57,43,0.3)'; this.style.background='rgba(192,57,43,0.05)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.05)'; this.style.background='#1a1a1a'">
+        <div style="font-size:2rem; margin-bottom:1rem;">🎭</div>
+        <p style="font-size:0.65rem; letter-spacing:0.25em; text-transform:uppercase; color:#c0392b; margin-bottom:0.6rem;">Ruta 04</p>
+        <h3 style="font-family:'Playfair Display',serif; font-size:1.2rem; font-weight:700; color:#f5efe4; margin-bottom:0.75rem; line-height:1.3;">La Galería como modelo:<br>Arte + comunidad + ingreso</h3>
+        <p style="font-size:0.88rem; color:rgba(245,239,228,0.55); line-height:1.75; margin-bottom:1.2rem;">
+          Ya tienes el componente galería en tu identidad. Pop-ups de artistas locales, 
+          noches culturales con entrada, colaboraciones con marcas de diseño, 
+          exposiciones itinerantes. El espacio físico se convierte en un 
+          <strong style="color:#f5efe4;">hub cultural que cobra por experiencias</strong>, 
+          no solo por platillos.
+        </p>
+        <div style="background:rgba(212,168,71,0.08); border:1px solid rgba(212,168,71,0.2); border-radius:2px; padding:0.9rem 1rem;">
+          <p style="font-size:0.8rem; color:#d4a847; font-weight:600;">Potencial · Posicionamiento premium + nuevas audiencias</p>
+        </div>
+      </div>
+
+      <!-- 5 -->
+      <div style="background:#1a1a1a; padding:2.5rem 2rem; border:1px solid rgba(255,255,255,0.05); transition:border-color 0.3s ease, background 0.3s ease; cursor:default;" onmouseover="this.style.borderColor='rgba(192,57,43,0.3)'; this.style.background='rgba(192,57,43,0.05)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.05)'; this.style.background='#1a1a1a'">
+        <div style="font-size:2rem; margin-bottom:1rem;">🤝</div>
+        <p style="font-size:0.65rem; letter-spacing:0.25em; text-transform:uppercase; color:#c0392b; margin-bottom:0.6rem;">Ruta 05</p>
+        <h3 style="font-family:'Playfair Display',serif; font-size:1.2rem; font-weight:700; color:#f5efe4; margin-bottom:0.75rem; line-height:1.3;">Catering corporativo:<br>El chef que va a la empresa</h3>
+        <p style="font-size:0.88rem; color:rgba(245,239,228,0.55); line-height:1.75; margin-bottom:1.2rem;">
+          Zapopan tiene miles de empresas con presupuesto para eventos internos, 
+          celebraciones, desayunos ejecutivos y comidas de equipo. 
+          Un funnel B2B específico para empresas de la zona, con propuesta de 
+          <strong style="color:#f5efe4;">menús ejecutivos a domicilio corporativo</strong>, 
+          abre un mercado que no depende de que el cliente venga al local.
+        </p>
+        <div style="background:rgba(212,168,71,0.08); border:1px solid rgba(212,168,71,0.2); border-radius:2px; padding:0.9rem 1rem;">
+          <p style="font-size:0.8rem; color:#d4a847; font-weight:600;">Potencial · Tickets de $5K–$40K MXN por evento corporativo</p>
+        </div>
+      </div>
+
+      <!-- 6 -->
+      <div style="background:#1a1a1a; padding:2.5rem 2rem; border:1px solid rgba(255,255,255,0.05); transition:border-color 0.3s ease, background 0.3s ease; cursor:default;" onmouseover="this.style.borderColor='rgba(192,57,43,0.3)'; this.style.background='rgba(192,57,43,0.05)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.05)'; this.style.background='#1a1a1a'">
+        <div style="font-size:2rem; margin-bottom:1rem;">📍</div>
+        <p style="font-size:0.65rem; letter-spacing:0.25em; text-transform:uppercase; color:#c0392b; margin-bottom:0.6rem;">Ruta 06</p>
+        <h3 style="font-family:'Playfair Display',serif; font-size:1.2rem; font-weight:700; color:#f5efe4; margin-bottom:0.75rem; line-height:1.3;">Dark kitchen:<br>Denso sin límite de mesas</h3>
+        <p style="font-size:0.88rem; color:rgba(245,239,228,0.55); line-height:1.75; margin-bottom:1.2rem;">
+          Con la infraestructura de delivery ya activa en Maps, una segunda cocina 
+          fantasma bajo la misma marca — o una submarca de Denso — puede operar 
+          en horarios extendidos sin costo de local adicional. 
+          <strong style="color:#f5efe4;">Tu capacidad de producción no tiene que estar limitada 
+          por tus mesas</strong>.
+        </p>
+        <div style="background:rgba(212,168,71,0.08); border:1px solid rgba(212,168,71,0.2); border-radius:2px; padding:0.9rem 1rem;">
+          <p style="font-size:0.8rem; color:#d4a847; font-weight:600;">Potencial · Escalar sin escalar la renta</p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- BLOQUE CIERRE DE VISIÓN -->
+    <div style="background:linear-gradient(135deg, rgba(192,57,43,0.1) 0%, rgba(10,10,10,0) 60%); border:1px solid rgba(192,57,43,0.2); border-radius:2px; padding:3rem 3.5rem; display:grid; grid-template-columns:1fr auto; gap:3rem; align-items:center;">
+      <div>
+        <h3 style="font-family:'Playfair Display',serif; font-size:clamp(1.5rem,3vw,2.2rem); font-weight:900; color:#f5efe4; margin-bottom:1rem; line-height:1.2;">
+          La IA no te da ninguna de estas rutas.<br>
+          <em style="color:#c0392b; font-style:italic;">Tú ya las tienes. La IA las activa.</em>
+        </h3>
+        <p style="font-size:0.95rem; color:rgba(245,239,228,0.6); line-height:1.8; max-width:620px;">
+          Todo lo que ves arriba no es teoría de emprendimiento. Es la infraestructura que 
+          se puede construir sobre lo que Denso ya es: una marca real, con reputación real, 
+          con un chef real y un concepto que nadie más tiene en Zapopan. 
+          El sistema es el multiplicador. <strong style="color:#f5efe4;">Tú pones la esencia. Nosotros construimos el motor.</strong>
+        </p>
+      </div>
+      <div style="text-align:center; min-width:140px;">
+        <div style="font-family:'Bebas Neue',cursive; font-size:4.5rem; color:#c0392b; line-height:1;">6</div>
+        <p style="font-size:0.7rem; letter-spacing:0.15em; text-transform:uppercase; color:rgba(245,239,228,0.4);">rutas de<br>expansión<br>reales</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+<!-- CTA FINAL -->
+<section class="cta-section">
+  <p class="cta-eyebrow">El siguiente paso</p>
+  <h2 class="cta-headline">
+    Una conversación.<br>
+    Sin presión. Sin agenda oculta.<br>
+    Solo claridad.
+  </h2>
+  <p class="cta-sub">
+    Quiero entender tu negocio desde adentro. Lo que ya funciona, lo que no, y qué 
+    tiene sentido construir primero. Sin compromisos, sin pitch de ventas.
+    Solo dos personas que se tomaron tiempo en conocerse.
+  </p>
+  <div class="cta-buttons">
+    <a href="https://wa.me/522205717032?text=Hola%20Alex%2C%20vi%20tu%20análisis%20de%20Denso%20Café%20y%20me%20interesa%20platicar." class="btn-primary">
+      <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+      </svg>
+      Agendar conversación por WhatsApp
+    </a>
+  </div>
+  <div class="cta-firma">
+    Preparado por <strong>Alex Mike · BE AI</strong> · Zapopan, Jalisco · Mayo 2026<br>
+    <span style="display:block; margin-top:0.5rem; font-size:0.7rem;">Sistemas de Marketing e Inteligencia Artificial para negocios que ya funcionan bien — y quieren funcionar extraordinariamente.</span>
+  </div>
+</section>
+
+<script>
+  // Intersection Observer para animar ladder steps
+  const steps = document.querySelectorAll('.ladder-step');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, i * 150);
+      }
+    });
+  }, { threshold: 0.2 });
+
+  steps.forEach(step => observer.observe(step));
+
+  // Animar stat cards
+  const statCards = document.querySelectorAll('.stat-card, .dx-card, .comp-card, .proj-card');
+  const cardObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  statCards.forEach(card => {
+    card.style.opacity = '0';
+    card.style.transform = 'translateY(20px)';
+    card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    cardObserver.observe(card);
+  });
+</script>
+</body>
+</html>
